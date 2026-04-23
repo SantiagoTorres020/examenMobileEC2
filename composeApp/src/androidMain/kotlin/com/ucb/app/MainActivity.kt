@@ -8,6 +8,8 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import com.google.firebase.messaging.FirebaseMessaging
+import com.ucb.app.worker.AppEventScheduler
+import com.ucb.app.worker.InitialConfigScheduler
 import com.ucb.app.worker.LogScheduler
 
 class MainActivity : ComponentActivity() {
@@ -22,6 +24,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         LogScheduler(this).schedulePeriodicaUpload()
+        InitialConfigScheduler(this).scheduleIfNeeded()
+        AppEventScheduler(this).schedule("APP_OPENED")
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             requestPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)

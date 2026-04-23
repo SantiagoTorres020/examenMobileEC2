@@ -10,7 +10,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.designsystem.components.theme.DsTheme
 import com.example.designsystem.components.theme.ThemeMode
-import com.ucb.app.navigation.AppNavHost
+import com.ucb.app.config.presentation.ConfigScreen
 
 @Composable
 @Preview
@@ -25,7 +25,7 @@ fun App() {
             contentWindowInsets = WindowInsets.safeDrawing,
             snackbarHost = { SnackbarHost(snackbarHostState) }
         ) { paddingValues ->
-            AppNavHost()
+            ConfigScreen()
         }
     }
 }

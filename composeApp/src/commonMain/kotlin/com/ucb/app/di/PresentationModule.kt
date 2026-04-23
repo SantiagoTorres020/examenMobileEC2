@@ -13,7 +13,7 @@ import com.ucb.app.signin.presentation.viewmodel.SigninViewModel
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
 import com.ucb.app.portafolio.presentation.viewmodel.PortafolioViewModel
-
+import com.ucb.app.config.presentation.ConfigViewModel
 val presentationModule = module {
 
     viewModelOf(
@@ -28,4 +28,5 @@ val presentationModule = module {
     viewModelOf(::FakeStoreViewModel)
     viewModelOf(::CountryViewModel)
     viewModelOf(::PortafolioViewModel)
+    viewModelOf(::ConfigViewModel)
 }
